@@ -1,6 +1,6 @@
 {
   "name": "@oxota/design",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "private": true,
   "description": "The OXOTA (Охота) billiard club design system: colour tokens, fonts, brand icons and the React primitives shared by its sites and apps",
   "scripts": {
@@ -11,6 +11,7 @@
     "tokens.css",
     "tailwind.css",
     "ui.tsx",
+    "theme.tsx",
     "fonts",
     "assets",
     "DESIGN.md"

@@ -7,6 +7,7 @@ The design system of the «Охота» billiard club in Kharkiv: fonts, colour 
 | `tokens.css` | Plain CSS with no build step: the `@font-face` rules, the `--ox-*` club palette and the roles screens paint with, in both themes. A page without Tailwind links it as it is. |
 | `tailwind.css` | For a Tailwind v4 app. It imports `tokens.css` and adds the roles as utilities (`bg-surface`, `text-fg-2`), the type scale (`text-meta`, `text-caption`), radii, the header shadow, easings and animations, the `short:` variant (a phone on its side), base styles and a few utilities (`.tnum`, `.caps-label`, `.pb-safe`, `.px-safe`, `.no-scrollbar`, `.select-arrow`). It also points Tailwind at `ui.tsx` and holds the page still while a `<dialog>` is open. |
 | `ui.tsx` | The primitives the apps share, imported as `@oxota/design/ui`: buttons, cards, badges, fields, segmented choice, tabs, the modal, toasts, the inline confirm and the placeholders. TypeScript source with no words of its own. |
+| `theme.tsx` | The colour theme, imported as `@oxota/design/theme`: `ThemeProvider` and `useTheme`. Dark by default, the choice kept in `localStorage`, two tabs in step, the browser status bar following the theme, and the light theme for a printout. TypeScript source with no words of its own. |
 | `fonts/` | Roboto 400–700 and Playfair Display 700: Google's cyrillic, latin and math woff2 subsets, with their SIL Open Font License texts. |
 | `assets/` | The club's emblem, its wordmark (one file for a light page, one for a dark page), the favicon and the install icons (192, 512, maskable 512, Apple touch). |
 | `DESIGN.md` | The roles, the components and the rules. Its frontmatter carries the values for design tools, and `npm test` checks the colours against `tokens.css`. |
@@ -52,6 +53,18 @@ The package holds no text in any language. Four primitives take their words as p
 `useToast().success` returns the toast's id; `dismiss(id)` sends that toast away if it is still the one on screen, for an undo that has gone stale.
 
 Toasts stand 1rem above the bottom of the screen plus `--bar-lift`, which the app sets to the height of whatever bar it fixes along the bottom (a tab bar, an order's total). A modal needs no scroll lock of its own: `body:has(dialog)` in `tailwind.css` holds the page still while a dialog is in the DOM.
+
+### The theme
+
+```tsx
+import { ThemeProvider, useTheme } from '@oxota/design/theme';
+
+<ThemeProvider storageKey="banket.theme">…</ThemeProvider>;
+```
+
+Each app passes its own `storageKey`. The app's `index.html` keeps a small script that reads the same key and sets `data-theme` on `<html>` before the first paint. The script stays in the app, because it runs before any module loads. When you change the key, change it in both places.
+
+`useTheme()` returns `{ theme, setTheme, toggleTheme }`. During a printout the page uses the light theme and returns to the chosen theme afterwards.
 
 ## Changing it
 
