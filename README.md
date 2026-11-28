@@ -8,6 +8,7 @@ The design system of the «Охота» billiard club in Kharkiv: fonts, colour 
 | `tailwind.css` | For a Tailwind v4 app. It imports `tokens.css` and adds the roles as utilities (`bg-surface`, `text-fg-2`), the type scale (`text-meta`, `text-caption`), radii, the header shadow, easings and animations, the `short:` variant (a phone on its side), base styles and a few utilities (`.tnum`, `.caps-label`, `.pb-safe`, `.px-safe`, `.no-scrollbar`, `.select-arrow`). It also points Tailwind at `ui.tsx` and holds the page still while a `<dialog>` is open. |
 | `ui.tsx` | The primitives the apps share, imported as `@oxota/design/ui`: buttons, cards, badges, fields, segmented choice, tabs, the modal, toasts, the inline confirm and the placeholders. TypeScript source with no words of its own. |
 | `theme.tsx` | The colour theme, imported as `@oxota/design/theme`: `ThemeProvider` and `useTheme`. Dark by default, the choice kept in `localStorage`, two tabs in step, the browser status bar following the theme, and the light theme for a printout. TypeScript source with no words of its own. |
+| `pwa.ts` | The update watcher of an installed app, imported as `@oxota/design/pwa`: `watchUpdates`, `buildOutdated`, `subscribeStale` and `isStale`. It finds a new service worker and reloads the page at a safe time. TypeScript source with no words of its own. |
 | `fonts/` | Roboto 400–700 and Playfair Display 700: Google's cyrillic, latin and math woff2 subsets for pages, and static TTF of the same three faces for PDF generators, with their SIL Open Font License texts. |
 | `assets/` | The club's emblem, its wordmark (one file for a light page, one for a dark page), the favicon and the install icons (192, 512, maskable 512, Apple touch). |
 | `DESIGN.md` | The roles, the components and the rules. Its frontmatter carries the values for design tools, and `npm test` checks the colours against `tokens.css`. |
@@ -65,6 +66,26 @@ import { ThemeProvider, useTheme } from '@oxota/design/theme';
 Each app passes its own `storageKey`. The app's `index.html` keeps a small script that reads the same key and sets `data-theme` on `<html>` before the first paint. The script stays in the app, because it runs before any module loads. When you change the key, change it in both places.
 
 `useTheme()` returns `{ theme, setTheme, toggleTheme }`. During a printout the page uses the light theme and returns to the chosen theme afterwards.
+
+### The update watcher
+
+```ts
+import { buildOutdated, isStale, subscribeStale, watchUpdates } from '@oxota/design/pwa';
+
+watchUpdates({ isHeld: () => editorHasChanges(), outdatedKey: 'banket.outdatedReload' });
+```
+
+The app registers its service worker with `registerType: 'autoUpdate'`, so a new worker takes over by itself. Call `watchUpdates` once, at the start of the app. It looks for a new service worker every hour and each time the app returns from the background.
+
+The page reloads itself only when the app is hidden or untouched since it opened, and only when no field is focused. `isHeld` also holds the reload while it returns `true`. Pass the state of your editor or your leave guard.
+
+`outdatedKey` is the `sessionStorage` key where a reload caused by `buildOutdated` is noted. Each app uses its own key. A second reload of this kind does not happen within 60 seconds.
+
+`buildOutdated(report)` is for the moment the server answers as to an older build. It looks for the new build and reloads into it. It returns `false` right after such a reload. Then the answer is a bug, and the caller reports it. `report` runs when the server has no newer build. Call `watchUpdates` first: `buildOutdated` throws before it.
+
+A lazy chunk that a new deploy removed (`vite:preloadError`) starts the same search.
+
+`subscribeStale(listener)` tells the app when a new build is installed and the page still runs the old one. `isStale()` returns the same fact. The app shows its own banner then.
 
 ## Changing it
 
