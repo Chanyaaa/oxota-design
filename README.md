@@ -9,7 +9,7 @@ The design system of the «Охота» billiard club in Kharkiv: fonts, colour 
 | `ui.tsx` | The primitives the apps share, imported as `@oxota/design/ui`: buttons, cards, badges, fields, segmented choice, tabs, the modal, toasts, the inline confirm and the placeholders. TypeScript source with no words of its own. |
 | `theme.tsx` | The colour theme, imported as `@oxota/design/theme`: `ThemeProvider` and `useTheme`. Dark by default, the choice kept in `localStorage`, two tabs in step, the browser status bar following the theme, and the light theme for a printout. TypeScript source with no words of its own. |
 | `pwa.ts` | The update watcher of an installed app, imported as `@oxota/design/pwa`: `watchUpdates`, `buildOutdated`, `subscribeStale` and `isStale`. It finds a new service worker and reloads the page at a safe time. TypeScript source with no words of its own. |
-| `fonts/` | Roboto 400–700 and Playfair Display 700: Google's cyrillic, latin and math woff2 subsets, with their SIL Open Font License texts. |
+| `fonts/` | Roboto 400–700 and Playfair Display 700: Google's cyrillic, latin and math woff2 subsets for pages, and static TTF of the same three faces for PDF generators, with their SIL Open Font License texts. |
 | `assets/` | The club's emblem, its wordmark (one file for a light page, one for a dark page), the favicon and the install icons (192, 512, maskable 512, Apple touch). |
 | `DESIGN.md` | The roles, the components and the rules. Its frontmatter carries the values for design tools, and `npm test` checks the colours against `tokens.css`. |
 
