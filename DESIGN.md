@@ -154,7 +154,7 @@ The palette has two layers in `tokens.css`. The `--ox-*` roles are the club's Ma
 **Display Font:** Playfair Display 700 (with ui-serif, Georgia, Times New Roman)
 **Body Font:** Roboto 400–700 (with the system sans stack)
 
-**Character:** Playfair is the club's voice at the door, a high-contrast serif that names pages, sections and cards. Roboto is neutral and legible at arm's length, with tabular figures for every number that moves. Both are self-hosted woff2 subsets (Cyrillic, Latin, and a math subset for arrows and ∞) under the SIL Open Font License, in `fonts/`.
+**Character:** Playfair is the club's voice at the door, a high-contrast serif that names pages, sections and cards. Roboto is neutral and legible at arm's length, with tabular figures for every number that moves. Both are self-hosted woff2 subsets (Cyrillic, Latin, and a math subset for arrows and ∞) under the SIL Open Font License, in `fonts/`. The same three faces (Roboto 400 and 700, Playfair Display 700) also ship as static TTF, with the full glyph set, for PDF generators: `pdfmake` (`fontkit`) fails on a composite glyph such as «ї» or «é» in a woff2. A page never loads the TTF. None of the files has «₴» (U+20B4): a PDF draws it.
 
 ### Hierarchy
 - **Display** (Playfair 700, 24 px, 1.333): the page title.
