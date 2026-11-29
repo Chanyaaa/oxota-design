@@ -97,6 +97,16 @@ A lazy chunk that a new deploy removed (`vite:preloadError`) starts the same sea
 
 To try an unreleased change in an app, install the folder as a copy: `npm install --install-links ../oxota-design` (the path from the app). A plain link is a symlink out of the app, and Vite's dev server refuses to serve the fonts through it (403). Go back to a tag before pushing the app.
 
+## Cloud sessions
+
+Claude Code on the web runs each session in a fresh container. Its environment's settings on claude.ai need `chanyaaa/oxota-agents` in the **Repositories** list, beside this one, so it is cloned as a sibling: it carries the rules, docs and scripts the club's repositories share, and its plugin prints them into every session. The setup script lives in those settings, not here; this is a copy, so it can be restored if the environment is rebuilt:
+
+```bash
+[ -d oxota-agents ] && bash oxota-agents/setup.sh || echo "WARNING: oxota-agents is not in this environment's repositories"
+```
+
+`oxota-agents/setup.sh` installs the plugins every repository of the club shares, then runs `npm ci` and `.claude/setup.sh` in each sibling checkout that has them. This package needs no plugin of its own, so it has no `.claude/setup.sh`.
+
 ## What stays in the apps
 
 Layout, the words, and the pieces only one app needs: Арена's `FlipList`, `Toggle`, `NameLine`, `VersusLine` and `Changed`, the banquet app's `PhoneInput` and `Thumb`, and rules such as Арена's alarm flash or the padding under its bottom menu. Move a piece here once two apps need it the same.
