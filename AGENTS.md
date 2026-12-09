@@ -19,12 +19,14 @@ The shared table applies. Two things differ here: the apps' rows for the databas
 
 ## Check before you say "done"
 
-| You changed | Run |
-|---|---|
+| You changed                                 | Run                                                                      |
+| ------------------------------------------- | ------------------------------------------------------------------------ |
 | `tokens.css`, `tailwind.css` or `DESIGN.md` | `npm test` (the colours of the CSS and of the frontmatter must be equal) |
-| `ui.tsx` or its test | `npm test` and `npm run lint` |
-| Any other TypeScript or JavaScript | `npm run lint`, then `npm test` |
-| Anything else | `npm test` |
+| `ui.tsx` or its test                        | `npm test` and `npm run lint`                                            |
+| Any other TypeScript or JavaScript          | `npm run lint`, then `npm test`                                          |
+| Anything else                               | `npm test`                                                               |
+
+`npm test` starts with `npm run format:check` (`prettier --check .`), so every change meets it. `npx prettier --write <file>` fixes a file.
 
 Run `npm install` once if `node_modules` is missing. Look at a visual change in an app, in both themes, before you call it done: say in the report when you could not.
 

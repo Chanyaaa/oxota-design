@@ -109,6 +109,7 @@ The «Охота» club after dark: espresso-brown surfaces, warm cream text, Pl
 The palette began on the club's WordPress site, and its colour roles are copied from there verbatim. Арена (arena.oxota.kh.ua) is built on this package, the banquet app (banket.oxota.kh.ua) is next, and the site will follow when it leaves WordPress. The emblem in `assets/oxota-emblem.svg` is the club's. Its wordmark, «OXOTA» with the emblem's disc as the middle «О», is for headers wide enough to hold it: `assets/oxota-wordmark-on-light.svg` on a light page and `assets/oxota-wordmark-on-dark.svg` on a dark one, since the letters are painted into the file and an `<img>` cannot follow the theme. The emblem stays for the favicon, the install icons and anything small.
 
 **Key Characteristics:**
+
 - Dark by default, light opt-in; both are the club's own Material Design 3 roles.
 - Two typefaces only: Playfair Display 700 for headings, Roboto for everything else.
 - Three hues on a warm neutral ladder: peach, cloth green, chartreuse.
@@ -122,16 +123,20 @@ A warm, low-chroma espresso ladder with three rare hues, each written by hand fo
 The palette has two layers in `tokens.css`. The `--ox-*` roles are the club's Material Design 3 colours, copied verbatim from its WordPress theme; their names equal the theme's `--wp--preset--color--*`. The roles screens paint with (the frontmatter keys: `bg`, `surface`, `accent`, …) are expressed through them, so a brand change touches the first layer only. Dark values are the default keys; light values carry a `-light` suffix and apply under `data-theme="light"` on `<html>`.
 
 ### Primary
+
 - **Lamplight Peach** (`accent`): the warm glow over a table, where the eye and thumb should go. The primary action, a selected option, the focus ring, text selection. Hover mixes 8% of `on-accent` into it (`accent-2`), the MD3 state layer.
 - **Peach Container** (`accent-soft`): the tonal fill behind a selected option or an active item. Peach text on it, never peach on a peach fill.
 
 ### Secondary
+
 - **Lit Cloth Green** (`live`, with `live-soft` behind it): something good is happening right now; in Арена, a game in play. The one role outside the club palette: an MD3 custom colour made from the cloth of Арена's floor plan (`#2f6b4f`), harmonized to the peach at the club roles' chroma, at tone 80 in dark and 40 in light. A brand change must regenerate it by hand.
 
 ### Tertiary
+
 - **Trophy Chartreuse** (`gold`, with `gold-soft` behind it): wins, gains, prizes. It doubles as the warning colour (`--warn`), because the brand has no third accent.
 
 ### Neutral
+
 - **Espresso Night** (`bg`): the page. Near-black with a warm cast.
 - **Surface ladder** (`surface`, `surface-2`, `surface-3`): cards and panels on `surface`; controls and fields on `surface-2`; hover and focused fields on `surface-3`. A raised piece (`surface-raised`, the selected tab) is the top step in dark and the page colour in light: lighter is raised in both themes.
 - **Warm Cream** (`fg`): primary text, names, headings.
@@ -157,6 +162,7 @@ The palette has two layers in `tokens.css`. The `--ox-*` roles are the club's Ma
 **Character:** Playfair is the club's voice at the door, a high-contrast serif that names pages, sections and cards. Roboto is neutral and legible at arm's length, with tabular figures for every number that moves. Both are self-hosted woff2 subsets (Cyrillic, Latin, and a math subset for arrows and ∞) under the SIL Open Font License, in `fonts/`. The same three faces (Roboto 400 and 700, Playfair Display 700) also ship as static TTF, with the full glyph set, for PDF generators: `pdfmake` (`fontkit`) fails on a composite glyph such as «ї» or «é» in a woff2. A page never loads the TTF. None of the files has «₴» (U+20B4): a PDF draws it.
 
 ### Hierarchy
+
 - **Display** (Playfair 700, 24 px, 1.333): the page title.
 - **Headline** (Playfair 700, 18 px, 1.375): a section of a screen, a modal title.
 - **Title** (Playfair 700, 16 px, 1.375): a card or panel heading.
@@ -207,6 +213,7 @@ The primitives in `ui.tsx` (`@oxota/design/ui`), shared by the apps. Each app's 
 ## Do's and Don'ts
 
 ### Do:
+
 - **Do** paint through the roles (`bg-surface`, `text-fg-2`, `border-line`, `text-accent`, `bg-live-soft`) and nothing else.
 - **Do** keep every finger target at least 44 px, and shrink one only for a mouse with `pointer-fine:`, never by a width breakpoint: a tablet or a sideways phone is wide and still a finger.
 - **Do** set every field at 16 px (`text-base`).
@@ -217,6 +224,7 @@ The primitives in `ui.tsx` (`@oxota/design/ui`), shared by the apps. Each app's 
 - **Do** use a native `<select>`, whose arrow `.select-arrow` paints per theme.
 
 ### Don't:
+
 - **Don't** use gold, yellow or amber; the highlight is Trophy Chartreuse.
 - **Don't** add a third typeface.
 - **Don't** set Playfair under 16 px, below 700, or with negative tracking.

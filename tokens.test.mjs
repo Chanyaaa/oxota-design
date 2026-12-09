@@ -69,7 +69,13 @@ const contrast = (a, b) => {
 
 test("a Badge's text reads at 4.5:1 on its fill in both themes", () => {
   // BADGE_TONES in ui.tsx: an 11 px caption, which WCAG AA holds to 4.5:1 however bold it is
-  const tones = [['fg-2', 'surface-2'], ['accent', 'accent-soft'], ['gold', 'gold-soft'], ['danger', 'danger-soft'], ['live', 'live-soft']];
+  const tones = [
+    ['fg-2', 'surface-2'],
+    ['accent', 'accent-soft'],
+    ['gold', 'gold-soft'],
+    ['danger', 'danger-soft'],
+    ['live', 'live-soft'],
+  ];
   const short = [];
   for (const [theme, vars] of Object.entries(themes())) {
     for (const [text, fill] of tones) {

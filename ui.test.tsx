@@ -24,7 +24,13 @@ test("the modal's close button is named by closeLabel", () => {
 
 test('the inline confirm says the words it is given', () => {
   const html = renderToStaticMarkup(
-    <ConfirmInline question="Видалити?" confirmLabel="Видалити" cancelLabel="Скасувати" onConfirm={() => {}} onCancel={() => {}} />,
+    <ConfirmInline
+      question="Видалити?"
+      confirmLabel="Видалити"
+      cancelLabel="Скасувати"
+      onConfirm={() => {}}
+      onCancel={() => {}}
+    />,
   );
   assert.match(html, />Скасувати</);
   assert.match(html, />Видалити</);
@@ -37,13 +43,23 @@ test('the spinner is a status a screen reader names by its label', () => {
 });
 
 test('a date or time field draws its box on a wrapper, so iOS cannot size it past its column', () => {
-  assert.match(renderToStaticMarkup(<TextInput type="date" className="tnum" />), /^<div class="[^"]*tnum[^"]*"><input type="date"/);
+  assert.match(
+    renderToStaticMarkup(<TextInput type="date" className="tnum" />),
+    /^<div class="[^"]*tnum[^"]*"><input type="date"/,
+  );
   assert.match(renderToStaticMarkup(<TextInput type="text" />), /^<input type="text"/);
 });
 
 test('a badge pulses only when asked: «on the site» is not «in play»', () => {
   assert.doesNotMatch(renderToStaticMarkup(<Badge tone="live">На сайті</Badge>), /animate-pulse/);
-  assert.match(renderToStaticMarkup(<Badge tone="live" pulse>Іде</Badge>), /animate-pulse/);
+  assert.match(
+    renderToStaticMarkup(
+      <Badge tone="live" pulse>
+        Іде
+      </Badge>,
+    ),
+    /animate-pulse/,
+  );
 });
 
 test("an avatar takes the person's colour, or the accent without one", () => {

@@ -18,8 +18,7 @@ import { ChevronDown, ChevronRight, Info, X } from 'lucide-react';
    No words of its own: every text comes in a prop, in the app's language.
    ========================================================================== */
 
-export const cx = (...parts: Array<string | false | null | undefined>): string =>
-  parts.filter(Boolean).join(' ');
+export const cx = (...parts: Array<string | false | null | undefined>): string => parts.filter(Boolean).join(' ');
 
 /* ------------------------------ Button ---------------------------------- */
 
@@ -202,7 +201,14 @@ export const SectionHeader: React.FC<{
   className?: string;
 }> = ({ title, subtitle, action, page = false, className }) => (
   // A lone title centres on its action; with a subtitle the action keeps to the last line
-  <div className={cx('flex justify-between gap-3', subtitle ? 'items-end' : 'items-center', page ? 'mb-4' : 'mb-3', className)}>
+  <div
+    className={cx(
+      'flex justify-between gap-3',
+      subtitle ? 'items-end' : 'items-center',
+      page ? 'mb-4' : 'mb-3',
+      className,
+    )}
+  >
     <div className="min-w-0">
       <h2 className={cx('text-fg', page ? 'text-2xl leading-tight' : 'text-lg leading-snug')}>{title}</h2>
       {/* Wraps: a subtitle is a sentence that explains the section, and cut short on a
@@ -419,9 +425,7 @@ export function Segmented<T extends string | number>({
             {opt.hint && (
               // Not text-accent/70: transparency works in different directions in the two
               // themes, and on a light background the hint faded to 2.9:1
-              <span className={cx('block text-meta truncate', selected ? 'text-accent' : 'text-fg-3')}>
-                {opt.hint}
-              </span>
+              <span className={cx('block text-meta truncate', selected ? 'text-accent' : 'text-fg-3')}>{opt.hint}</span>
             )}
           </button>
         );
@@ -631,7 +635,11 @@ interface ToastLabels {
   close: string;
 }
 
-const ToastPopover: React.FC<{ toast: ToastState; labels: ToastLabels; onClose: () => void }> = ({ toast, labels, onClose }) => {
+const ToastPopover: React.FC<{ toast: ToastState; labels: ToastLabels; onClose: () => void }> = ({
+  toast,
+  labels,
+  onClose,
+}) => {
   const ref = useRef<HTMLDivElement>(null);
   // Every dismissal sinks the toast first; onClose unmounts it once that ends
   const [closing, setClosing] = useState(false);
@@ -788,26 +796,26 @@ export const ConfirmInline: React.FC<{
   /** Other ways to say yes, set between keeping and the confirming button */
   children?: React.ReactNode;
 }> = ({ question, confirmLabel, cancelLabel, onConfirm, onCancel, confirmEvent, children }) => (
-    <div className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-danger-soft border border-danger/30">
-      <span className="text-sm text-danger font-medium">{question}</span>
-      {/* Wraps: with another answer or two, three buttons outgrow a phone's row */}
-      <div className="flex flex-wrap items-center justify-end gap-2 ml-auto">
-        {/* The strip stands in for the button that asked, and focus would fall to the page with it; the safe answer takes it */}
-        <Button size="sm" variant="ghost" className="pointer-coarse:h-11" autoFocus onClick={onCancel}>
-          {cancelLabel}
-        </Button>
-        {children}
-        <Button
-          size="sm"
-          variant="danger-solid"
-          className="pointer-coarse:h-11"
-          data-umami-event={confirmEvent}
-          onClick={onConfirm}
-        >
-          {confirmLabel}
-        </Button>
-      </div>
+  <div className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-danger-soft border border-danger/30">
+    <span className="text-sm text-danger font-medium">{question}</span>
+    {/* Wraps: with another answer or two, three buttons outgrow a phone's row */}
+    <div className="flex flex-wrap items-center justify-end gap-2 ml-auto">
+      {/* The strip stands in for the button that asked, and focus would fall to the page with it; the safe answer takes it */}
+      <Button size="sm" variant="ghost" className="pointer-coarse:h-11" autoFocus onClick={onCancel}>
+        {cancelLabel}
+      </Button>
+      {children}
+      <Button
+        size="sm"
+        variant="danger-solid"
+        className="pointer-coarse:h-11"
+        data-umami-event={confirmEvent}
+        onClick={onConfirm}
+      >
+        {confirmLabel}
+      </Button>
     </div>
+  </div>
 );
 
 /* ------------------------------ Placeholder ----------------------------- */

@@ -84,8 +84,7 @@ test('a storage that throws leaves the default theme', () => {
   assert.match(render(), /<b>dark<\/b>/);
 });
 
-const storageEvent = (key: string, newValue: string | null) =>
-  Object.assign(new Event('storage'), { key, newValue });
+const storageEvent = (key: string, newValue: string | null) => Object.assign(new Event('storage'), { key, newValue });
 
 test("another tab's change under the app's key reaches this tab, and no other change does", () => {
   const seen: string[] = [];
