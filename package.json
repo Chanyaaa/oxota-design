@@ -1,11 +1,12 @@
 {
   "name": "@oxota/design",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "private": true,
   "description": "The OXOTA (Охота) billiard club design system: colour tokens, fonts, brand icons and the React primitives shared by its sites and apps",
   "scripts": {
-    "test": "node --import ./jsx-hooks.mjs --test \"*.test.mjs\" \"*.test.tsx\" \"*.test.ts\"",
-    "lint": "tsc && eslint ."
+    "test": "npm run format:check && node --import ./jsx-hooks.mjs --test \"*.test.mjs\" \"*.test.tsx\" \"*.test.ts\"",
+    "lint": "tsc && eslint .",
+    "format:check": "prettier --check ."
   },
   "files": [
     "tokens.css",
@@ -29,6 +30,7 @@
     "eslint": "^10.13.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "lucide-react": "^0.546.0",
+    "prettier": "^3.10.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "typescript": "~5.8.2",

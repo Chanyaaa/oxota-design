@@ -115,7 +115,10 @@ async function openPage(newer: boolean) {
   const { buildOutdated, page, takeOver } = await openPage(true);
   page.doc.dispatchEvent(new Event('pointerdown'));
   let reported = 0;
-  assert.equal(buildOutdated(() => reported++), true);
+  assert.equal(
+    buildOutdated(() => reported++),
+    true,
+  );
   await settle();
   assert.equal(page.checks, 1);
   page.doc.activeElement = { matches: () => true };
@@ -123,7 +126,10 @@ async function openPage(newer: boolean) {
   assert.equal(page.reloads, 0);
   page.doc.activeElement = null;
   // The next answer of the kind finds the new build already in and reloads at once
-  assert.equal(buildOutdated(() => reported++), true);
+  assert.equal(
+    buildOutdated(() => reported++),
+    true,
+  );
   assert.equal(page.reloads, 1);
   assert.equal(reported, 0);
   // The loop guard is kept under the key the app gave
@@ -133,7 +139,10 @@ async function openPage(newer: boolean) {
 // The same answer right after that reload is no old build: a bug, and no second reload
 {
   const { buildOutdated, page } = await openPage(true);
-  assert.equal(buildOutdated(() => assert.fail('reported by the caller')), false);
+  assert.equal(
+    buildOutdated(() => assert.fail('reported by the caller')),
+    false,
+  );
   await settle();
   assert.equal(page.checks, 0);
   assert.equal(page.reloads, 0);
@@ -145,8 +154,14 @@ async function openPage(newer: boolean) {
   const { buildOutdated, page, takeOver } = await openPage(false);
   page.doc.dispatchEvent(new Event('pointerdown'));
   let reported = 0;
-  assert.equal(buildOutdated(() => reported++), true);
-  assert.equal(buildOutdated(() => reported++), true);
+  assert.equal(
+    buildOutdated(() => reported++),
+    true,
+  );
+  assert.equal(
+    buildOutdated(() => reported++),
+    true,
+  );
   await settle();
   assert.equal(reported, 1);
   // and a build landing later is back to the plain rule: tapped, so the banner asks
