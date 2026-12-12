@@ -15,7 +15,7 @@ The rules the club's repositories share reach the session from the `oxota-agents
 
 ## Skills
 
-The shared table applies. Two things differ here: the apps' rows for the database, Supabase, the run-local stack and Playwright do not apply, because this package has none of them; and the review is not optional, so `mattpocock-skills:code-review`, then `ponytail:ponytail-review`, run after the work and before every commit.
+The shared table applies. Two things differ here: the apps' rows for the database, Supabase, the run-local stack and Playwright do not apply, because this package has none of them; and the review is not optional, so `mattpocock-skills:code-review`, then `ponytail:ponytail-review`, run after the work on every change, in the order of the shared `docs/implement.md` (commit and push, then the reviews).
 
 ## Check before you say "done"
 
