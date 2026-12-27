@@ -516,10 +516,22 @@ export const Modal: React.FC<{
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
+  const opener = useRef<Element | null>(null);
+
   // showModal() gives a focus trap, inert for the background, Esc and the top layer: none of it by hand
   useEffect(() => {
     const el = ref.current;
-    if (el && !el.open) el.showModal();
+    if (!el) return;
+    if (!el.open) {
+      opener.current = document.activeElement;
+      el.showModal();
+    }
+    // The browser gives focus back only on close(), and the owner unmounts the dialog instead. close() here
+    // would shut the dialog as it opens: StrictMode runs this cleanup on a mounted dialog, still in the page
+    return () => {
+      if (el.isConnected || document.activeElement !== document.body) return;
+      if (opener.current instanceof HTMLElement) opener.current.focus({ preventScroll: true });
+    };
   }, []);
 
   const maxWidth = { sm: 'sm:max-w-md', md: 'sm:max-w-2xl', lg: 'sm:max-w-4xl' }[size];
