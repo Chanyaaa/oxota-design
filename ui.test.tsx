@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { Avatar, Badge, ConfirmInline, Modal, Spinner, TextInput } from './ui.tsx';
+import { Avatar, Badge, ConfirmInline, Modal, Segmented, Spinner, TextInput } from './ui.tsx';
 
 test('no words of its own: the apps pass every text in, in their language', () => {
   const source = readFileSync(new URL('./ui.tsx', import.meta.url), 'utf8');
@@ -60,6 +60,25 @@ test('a badge pulses only when asked: «on the site» is not «in play»', () =>
     ),
     /animate-pulse/,
   );
+});
+
+test('one option of a segmented choice can be not available while the others are', () => {
+  // The attribute, not the `disabled:` classes: it stops the tap and the keyboard, and a screen reader says it
+  const notAvailable = (disabled?: boolean) => {
+    const html = renderToStaticMarkup(
+      <Segmented
+        options={[
+          { value: 'game', label: 'Гра' },
+          { value: 'tournament', label: 'Турнір', disabled },
+        ]}
+        value="game"
+        onChange={() => {}}
+      />,
+    );
+    return (html.match(/<button[^>]*>/g) ?? []).map((tag) => tag.includes(' disabled=""'));
+  };
+  assert.deepEqual(notAvailable(true), [false, true]);
+  assert.deepEqual(notAvailable(), [false, false]);
 });
 
 test("an avatar takes the person's colour, or the accent without one", () => {

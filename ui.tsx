@@ -381,6 +381,8 @@ export interface SegmentedOption<T extends string | number> {
   value: T;
   label: string;
   hint?: string;
+  /** Not available now. The app says why beside the choice: the button takes no tap and no focus */
+  disabled?: boolean;
 }
 
 export function Segmented<T extends string | number>({
@@ -414,8 +416,12 @@ export function Segmented<T extends string | number>({
             type="button"
             onClick={() => onChange(opt.value)}
             aria-pressed={selected}
+            disabled={opt.disabled}
             className={cx(
               'min-h-11 px-3 py-2 rounded-xl border text-left transition-colors active:scale-[0.98]',
+              'disabled:pointer-events-none disabled:bg-fg/12 disabled:text-fg/38 disabled:border-transparent',
+              // Chosen, then not available any more: without an outline the group reads as nothing chosen
+              'aria-pressed:disabled:border-fg/38',
               selected
                 ? 'bg-accent-soft border-accent/60 text-accent'
                 : 'bg-surface-2 border-line text-fg-2 hover:border-line-2 hover:text-fg',
@@ -425,7 +431,11 @@ export function Segmented<T extends string | number>({
             {opt.hint && (
               // Not text-accent/70: transparency works in different directions in the two
               // themes, and on a light background the hint faded to 2.9:1
-              <span className={cx('block text-meta truncate', selected ? 'text-accent' : 'text-fg-3')}>{opt.hint}</span>
+              <span
+                className={cx('block text-meta truncate', !opt.disabled && (selected ? 'text-accent' : 'text-fg-3'))}
+              >
+                {opt.hint}
+              </span>
             )}
           </button>
         );
