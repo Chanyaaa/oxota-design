@@ -420,6 +420,8 @@ export function Segmented<T extends string | number>({
             className={cx(
               'min-h-11 px-3 py-2 rounded-xl border text-left transition-colors active:scale-[0.98]',
               'disabled:pointer-events-none disabled:bg-fg/12 disabled:text-fg/38 disabled:border-transparent',
+              // Chosen, then not available any more: without an outline the group reads as nothing chosen
+              'aria-pressed:disabled:border-fg/38',
               selected
                 ? 'bg-accent-soft border-accent/60 text-accent'
                 : 'bg-surface-2 border-line text-fg-2 hover:border-line-2 hover:text-fg',
