@@ -34,6 +34,7 @@ Run `npm install` once if `node_modules` is missing. Look at a visual change in 
 
 - The PR goes into `main`, not into `dev` as the shared rules say: the apps use `dev`, and this package has no `dev` branch and no deploy, because the tag is its release. The rest of that rule holds, the link for the owner and the body included.
 - Every change to a file in `package.json` `files` ships as a new version (a change to this file or the tests alone does not): raise `version` in `package.json` in the same commit. You may tag it yourself: `git tag vX.Y.Z` on that commit, then `git push origin vX.Y.Z`. The apps install by tag, so the tag is the release.
+- A cloud session cannot push a tag (HTTP 403), so the owner makes it in the browser. Give the owner the link `https://github.com/Chanyaaa/oxota-design/releases/new?tag=vX.Y.Z&target=<branch of the PR>&title=vX.Y.Z` and the steps in this order: first create the tag («Publish release»), then merge the PR. The merge deletes the branch, and after it the target is `main`.
 - Do not tag while `npm test` or `npm run lint` fails or was not run. Do not move or delete a tag that is pushed: raise the version instead.
 - A new token, primitive or optional prop, or a changed value, is a minor version. A bug fix is a patch. Removing or renaming a token, a utility, a file, a primitive or a prop, or adding a required prop, breaks the apps and is a major version.
 
