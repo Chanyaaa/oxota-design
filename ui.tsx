@@ -516,8 +516,9 @@ export const Modal: React.FC<{
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
-  // showModal() gives a focus trap, inert for the background, Esc and the top layer: none of it by hand
   const opener = useRef<Element | null>(null);
+
+  // showModal() gives a focus trap, inert for the background, Esc and the top layer: none of it by hand
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
