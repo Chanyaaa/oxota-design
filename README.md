@@ -53,6 +53,8 @@ The package holds no text in any language. Four primitives take their words as p
 
 `useToast().success` returns the toast's id; `dismiss(id)` sends that toast away if it is still the one on screen, for an undo that has gone stale.
 
+An option of `Segmented` takes an optional `disabled`: it cannot be chosen, and a screen reader says so. The app shows the reason beside the choice.
+
 Toasts stand 1rem above the bottom of the screen plus `--bar-lift`, which the app sets to the height of whatever bar it fixes along the bottom (a tab bar, an order's total). A modal needs no scroll lock of its own: `body:has(dialog)` in `tailwind.css` holds the page still while a dialog is in the DOM.
 
 ### The theme
