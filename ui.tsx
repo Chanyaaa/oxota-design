@@ -455,8 +455,11 @@ export function TabBar<T extends string>({
   onChange,
   className,
 }: {
-  /** `badge`: a count on the tab's corner, and the words a screen reader hears for it */
-  tabs: Array<{ value: T; label: string; badge?: { count: number; label: string } }>;
+  /**
+   * `badge`: a count on the tab's corner, and the words a screen reader hears for it.
+   * `live`: something under the tab is happening this minute, a pulsing dot; the string is its words for a screen reader
+   */
+  tabs: Array<{ value: T; label: string; badge?: { count: number; label: string }; live?: string }>;
   value: T;
   onChange: (value: NoInfer<T>) => void;
   className?: string;
@@ -476,8 +479,14 @@ export function TabBar<T extends string>({
           )}
         >
           {/* Truncated inside, not on the button, which would clip the badge standing out of it */}
-          <span className="relative inline-block max-w-full align-top">
-            <span className="block truncate">{tab.label}</span>
+          <span className="relative inline-flex items-center gap-1.5 max-w-full align-top">
+            <span className="truncate">{tab.label}</span>
+            {tab.live && (
+              <>
+                <span aria-hidden className="shrink-0 w-1.5 h-1.5 rounded-full bg-live animate-pulse" />
+                <span className="sr-only"> {tab.live}</span>
+              </>
+            )}
             {tab.badge && (
               <>
                 {/* Raised off the label's end, not beside it: four tabs on a phone leave «Банкетне» no
