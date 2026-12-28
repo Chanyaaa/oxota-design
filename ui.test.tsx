@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { Avatar, Badge, ConfirmInline, Modal, Segmented, Spinner, TextInput } from './ui.tsx';
+import { Avatar, Badge, ConfirmInline, Modal, Segmented, Spinner, TabBar, TextInput } from './ui.tsx';
 
 test('no words of its own: the apps pass every text in, in their language', () => {
   const source = readFileSync(new URL('./ui.tsx', import.meta.url), 'utf8');
@@ -84,4 +84,23 @@ test('one option of a segmented choice can be not available while the others are
 test("an avatar takes the person's colour, or the accent without one", () => {
   assert.match(renderToStaticMarkup(<Avatar name="Олег" color="#DCD886" />), /style="background:#DCD886"/);
   assert.match(renderToStaticMarkup(<Avatar name="олег" />), /bg-accent text-on-accent[^>]*>О</);
+});
+
+test('a tab in play is marked with a dot and says so in words, beside its count', () => {
+  const tabs = renderToStaticMarkup(
+    <TabBar
+      tabs={[
+        { value: 'games', label: 'Ігри' },
+        { value: 'tournaments', label: 'Турніри', live: 'зараз грають', badge: { count: 2, label: 'нових: 2' } },
+      ]}
+      value="games"
+      onChange={() => {}}
+    />,
+  ).split('</button>');
+  assert.match(tabs[1], /bg-live animate-pulse/);
+  assert.equal(tabs[1].match(/aria-hidden="true"/g)?.length, 2, 'the dot and the number are drawn, not read out');
+  assert.match(tabs[1].replace(/<[^>]*>/g, ''), /^Турніри зараз грають2 нових: 2$/);
+
+  assert.doesNotMatch(tabs[0], /bg-live/);
+  assert.equal(tabs[0].replace(/<[^>]*>/g, ''), 'Ігри');
 });
